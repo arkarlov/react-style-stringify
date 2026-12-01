@@ -7,10 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@emotion/unitless':
-        specifier: ^0.10.0
-        version: 0.10.0
     devDependencies:
       '@types/react':
         specifier: ^19.3.0
@@ -26,9 +22,6 @@ importers:
         version: 5.0.3(vite@7.3.2)
 
 packages:
-
-  '@emotion/unitless@0.10.0':
-    resolution: {integrity: sha512-dFoMUuQA20zvtVTuxZww6OHoJYgrzfKM1t52mVySDJnMSEa08ruEvdYQbhvyu6soU+NeLVd3yKfTfT0NeV6qGg==}
 
   '@esbuild/aix-ppc64@0.27.7':
     resolution: {integrity: sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==}
@@ -695,8 +688,6 @@ packages:
     hasBin: true
 
 snapshots:
-
-  '@emotion/unitless@0.10.0': {}
 
   '@esbuild/aix-ppc64@0.27.7':
     optional: true

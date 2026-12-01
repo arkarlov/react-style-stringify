@@ -1,5 +1,12 @@
 import { StringifyOptions } from "./types";
-import { applyCssUnits, camelToKebab, isCSSPropertyValue } from "./helpers";
+import {
+  applyCssUnits,
+  camelToKebab,
+  isBlankString,
+  isCSSCompatibleValue,
+  isNonFiniteNumber,
+  resolvePropertyName,
+} from "./helpers";
 
 export type StyleDeclaration = Record<string, string | number>;
 
@@ -24,25 +31,30 @@ export type StyleDeclaration = Record<string, string | number>;
  */
 export function stringifyStyleDeclaration<T extends object = StyleDeclaration>(
   styleDeclaration: T,
-  options?: StringifyOptions<T>
+  options?: StringifyOptions<T>,
 ): string {
   if (typeof styleDeclaration !== "object" || styleDeclaration === null) {
     throw new TypeError(
-      `[stringifyStyleDeclaration]: Expected 'styleDeclaration' to be a non-null object, but received ${styleDeclaration} (type:${typeof styleDeclaration}).`
+      `[stringifyStyleDeclaration]: Expected 'styleDeclaration' to be a non-null object, but received ${styleDeclaration} (type:${typeof styleDeclaration}).`,
     );
   }
 
   const importantSuffix = options?.important ? "!important" : "";
 
   return Object.entries(styleDeclaration)
-    .filter(([_, value]) => isCSSPropertyValue(value))
+    .filter(
+      (entry): entry is [string, string | number] =>
+        isCSSCompatibleValue(entry[1]) &&
+        !isBlankString(entry[1]) &&
+        !isNonFiniteNumber(entry[1]),
+    )
     .map(
       ([property, value]) =>
-        `${camelToKebab(property)}:${applyCssUnits(
+        `${resolvePropertyName(property)}:${applyCssUnits(
           property,
           value,
-          options?.unit
-        )}${importantSuffix};`
+          options?.unit,
+        )}${importantSuffix};`,
     )
     .join("");
 }

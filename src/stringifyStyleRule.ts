@@ -35,13 +35,10 @@ export function stringifyStyleRule<T extends object = StyleDeclaration>(
 
   return Object.entries(styleRule)
     .reduce<string[]>((result, [selector, declaration]) => {
-      if (Object.keys(declaration).length > 0) {
-        result.push(
-          `${trimCssSelector(selector)}{${stringifyStyleDeclaration<T>(
-            declaration,
-            options
-          )}}`
-        );
+      const declarations = stringifyStyleDeclaration<T>(declaration, options);
+
+      if (declarations) {
+        result.push(`${trimCssSelector(selector)}{${declarations}}`);
       }
       return result;
     }, [])

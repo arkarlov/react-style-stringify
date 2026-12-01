@@ -197,7 +197,7 @@ function stringifyStyleRule<T extends object = StyleDeclaration>(
 
 ## Dependencies
 
-- **[@emotion/unitless](https://www.npmjs.com/package/@emotion/unitless)**: Handles checking for CSS properties that are unitless (e.g., `line-height`, `z-index`, etc.).
+None. The list of unitless CSS properties (e.g., `line-height`, `z-index`, `grid-area`) mirrors React DOM's own list, so numeric values are serialized the same way React renders inline styles.
 
 ## Requirements
 

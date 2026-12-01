@@ -21,7 +21,7 @@ describe("stringifyStyleRule", () => {
     });
 
     expect(result).toBe(
-      ".container{display:flex;margin:10px 20px;padding:10px;}"
+      ".container{display:flex;margin:10px 20px;padding:10px;}",
     );
   });
 
@@ -38,11 +38,11 @@ describe("stringifyStyleRule", () => {
       },
       {
         important: true,
-      }
+      },
     );
 
     expect(result).toBe(
-      ".container{margin:0!important;padding:10px!important;}.content{font-size:16px!important;}"
+      ".container{margin:0!important;padding:10px!important;}.content{font-size:16px!important;}",
     );
   });
 
@@ -64,17 +64,32 @@ describe("stringifyStyleRule", () => {
           paddingBottom: "%",
           fontSize: "em",
         },
-      }
+      },
     );
 
     expect(result).toBe(
-      ".content{margin-top:10vh;padding-bottom:5%;}.text{padding:5px;font-size:16em;}"
+      ".content{margin-top:10vh;padding-bottom:5%;}.text{padding:5px;font-size:16em;}",
     );
   });
 
   it("skips rules with empty declarations", () => {
     const result = stringifyStyleRule<MockStyleType>({
       ".empty": {},
+      ".valid": {
+        display: "block",
+      },
+    });
+
+    expect(result).toBe(".valid{display:block;}");
+  });
+
+  it("skips rules whose declarations are all filtered out", () => {
+    const result = stringifyStyleRule<MockStyleType>({
+      ".filtered": {
+        display: "",
+        margin: NaN,
+        padding: "   ",
+      },
       ".valid": {
         display: "block",
       },
@@ -101,18 +116,18 @@ describe("stringifyStyleRule", () => {
   it("throws a TypeError for non-object input", () => {
     expect(() =>
       // @ts-expect-error
-      stringifyStyleRule<MockStyleType>("invalid")
-    ).toThrowError(
-      "[stringifyStyleRule]: Expected 'styleRule' to be a non-null object, but received invalid (type:string)."
+      stringifyStyleRule<MockStyleType>("invalid"),
+    ).toThrow(
+      "[stringifyStyleRule]: Expected 'styleRule' to be a non-null object, but received invalid (type:string).",
     );
   });
 
   it("throws a TypeError for null input", () => {
     expect(() =>
       // @ts-expect-error
-      stringifyStyleRule<MockStyleType>(null)
-    ).toThrowError(
-      "[stringifyStyleRule]: Expected 'styleRule' to be a non-null object, but received null (type:object)."
+      stringifyStyleRule<MockStyleType>(null),
+    ).toThrow(
+      "[stringifyStyleRule]: Expected 'styleRule' to be a non-null object, but received null (type:object).",
     );
   });
 });
