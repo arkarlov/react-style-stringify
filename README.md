@@ -1,12 +1,12 @@
 # react-style-stringify
 
 [![NPM Version](https://img.shields.io/npm/v/react-style-stringify)](https://www.npmjs.com/package/react-style-stringify)
-[![npm bundle size](https://img.shields.io/bundlephobia/min/react-style-stringify/latest)](https://www.npmjs.com/package/react-style-stringify)
+[![Minified bundle size](https://img.shields.io/bundlejs/size/react-style-stringify)](https://www.npmjs.com/package/react-style-stringify)
 [![Module type](https://img.shields.io/badge/module_type-cjs%2Besm-f7df1e)](https://www.npmjs.com/package/react-style-stringify)
 [![NPM Type Definitions](https://img.shields.io/npm/types/react-style-stringify?color=3178C6)](https://www.npmjs.com/package/react-style-stringify)
 [![NPM Downloads](https://img.shields.io/npm/dm/react-style-stringify)](https://www.npmjs.com/package/react-style-stringify)
 
-[![GitHub Actions - Tests](https://github.com/arkarlov/react-style-stringify/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/arkarlov/react-style-stringify/actions/workflows/tests.yml)
+[![GitHub Actions - Tests](https://github.com/arkarlov/react-style-stringify/actions/workflows/tests.yml/badge.svg?event=pull_request)](https://github.com/arkarlov/react-style-stringify/actions/workflows/tests.yml)
 
 A utility for converting React `CSSProperties` objects or `Record<string, CSSProperties>` into CSS strings.
 
