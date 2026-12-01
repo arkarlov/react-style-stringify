@@ -3,17 +3,14 @@ import { camelToKebab } from "../helpers";
 
 describe("camelToKebab", () => {
   it("converts camelCase to kebab-case", () => {
-    expect(camelToKebab("backgroundColor")).toBe("background-color");
-    expect(camelToKebab("fontSize")).toBe("font-size");
-    expect(camelToKebab("borderTopLeftRadius")).toBe("border-top-left-radius");
-    expect(camelToKebab("WebkitBorderBeforeWidth")).toBe(
-      "-webkit-border-before-width"
-    );
+    expect(camelToKebab("fooBarBaz")).toBe("foo-bar-baz");
+    expect(camelToKebab("FooBar")).toBe("-foo-bar");
+    expect(camelToKebab("foobarBaz")).toBe("foobar-baz");
   });
 
   it("returns the same string if there are no uppercase letters", () => {
-    expect(camelToKebab("color")).toBe("color");
-    expect(camelToKebab("display")).toBe("display");
+    expect(camelToKebab("foo")).toBe("foo");
+    expect(camelToKebab("-foo")).toBe("-foo");
   });
 
   it("handles empty string", () => {
