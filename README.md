@@ -7,6 +7,7 @@
 [![NPM Downloads](https://img.shields.io/npm/dm/react-style-stringify)](https://www.npmjs.com/package/react-style-stringify)
 
 [![GitHub Actions - Tests](https://github.com/arkarlov/react-style-stringify/actions/workflows/tests.yml/badge.svg?event=pull_request)](https://github.com/arkarlov/react-style-stringify/actions/workflows/tests.yml)
+[![React unitless sync](https://github.com/arkarlov/react-style-stringify/actions/workflows/unitless-sync.yml/badge.svg)](https://github.com/arkarlov/react-style-stringify/actions/workflows/unitless-sync.yml)
 
 A utility for converting React `CSSProperties` objects or `Record<string, CSSProperties>` into CSS strings.
 
@@ -63,7 +64,7 @@ const importantCssString = stringifyCSSProperties(
     padding: 20,
     backgroundColor: "teal",
   },
-  { important: true } // `true` in versions <= 1.1.1
+  { important: true }, // `true` in versions <= 1.1.1
 );
 // Output: "flex:1!important;padding:20px!important;background-color:teal!important;"
 
@@ -74,7 +75,7 @@ const cssStringWtihDefinedUnit = stringifyCSSProperties(
   },
   {
     unit: "em",
-  }
+  },
 );
 // Output: "padding:10em;font-size:1.6em;"
 
@@ -85,7 +86,7 @@ const cssStringWtihDefinedUnitMap = stringifyCSSProperties(
   },
   {
     unit: { fontSize: "rem" },
-  }
+  },
 );
 // Output: "padding:10px;font-size:1.6rem;"
 ```
@@ -129,7 +130,7 @@ type MyStyles = {
 stringifyStyleDeclaration<Partial<MyStyles>>({
   padding: 20,
   "--my-custom-prop": "brown",
-})
+});
 // Output: "padding:20px;--my-custom-prop:brown;"
 
 stringifyStyleRule<Partial<MyStyles>>({
@@ -137,7 +138,7 @@ stringifyStyleRule<Partial<MyStyles>>({
     padding: 20,
     "--my-custom-prop": "brown",
   },
-})
+});
 // Output: ".container{padding:20px;--my-custom-prop:brown;}"
 ```
 
@@ -154,12 +155,12 @@ type StyleMap = Record<string, CSSProperties>;
 type CSSUnit = "px" | "em" | "rem" | "vw" | "vh" | "%";
 
 type CSSUnitMap<K extends PropertyKey = string> = {
-    [P in K]?: CSSUnit;
+  [P in K]?: CSSUnit;
 };
 
 type StringifyOptions<T extends object = Record<string, string | number>> = {
-    important?: boolean;
-    unit?: CSSUnit | CSSUnitMap<keyof T>;
+  important?: boolean;
+  unit?: CSSUnit | CSSUnitMap<keyof T>;
 };
 
 type StyleDeclaration = Record<string, string | number>;
@@ -172,12 +173,12 @@ type StyleRule<T extends object = StyleDeclaration> = Record<string, T>;
 ```ts
 function stringifyCSSProperties(
   cssProperties: CSSProperties,
-  optionsOrImportant?: StringifyOptions<CSSProperties> | boolean
+  optionsOrImportant?: StringifyOptions<CSSProperties> | boolean,
 ): string;
 
 function stringifyStyleMap(
   styleMap: StyleMap,
-  optionsOrImportant?: StringifyOptions<CSSProperties> | boolean
+  optionsOrImportant?: StringifyOptions<CSSProperties> | boolean,
 ): string;
 ```
 
@@ -186,12 +187,12 @@ function stringifyStyleMap(
 ```ts
 function stringifyStyleDeclaration<T extends object = StyleDeclaration>(
   styleDeclaration: T,
-  options?: StringifyOptions<T>
+  options?: StringifyOptions<T>,
 ): string;
 
 function stringifyStyleRule<T extends object = StyleDeclaration>(
   styleRule: StyleRule<T>,
-  options?: StringifyOptions<T>
+  options?: StringifyOptions<T>,
 ): string;
 ```
 
