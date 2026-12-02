@@ -1,0 +1,77 @@
+name: React unitless sync
+
+on:
+  # Scheduled runs always use the default branch (main).
+  schedule:
+    - cron: "0 6 * * 1" # every Monday, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      react_ref:
+        description: "facebook/react git ref to compare against"
+        default: "main"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Compare with React DOM
+        id: compare
+        continue-on-error: true
+        env:
+          REACT_REF: ${{ inputs.react_ref || 'main' }}
+          REPORT_FILE: ${{ runner.temp }}/unitless-report.md
+        run: node scripts/check-unitless-sync.mjs
+
+      # Open (or update) an issue on drift, close it once the lists match again.
+      - name: Sync tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.compare.outcome }}
+          REPORT_FILE: ${{ runner.temp }}/unitless-report.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          LABEL="unitless-sync"
+          TITLE="Unitless property list is out of sync with React DOM"
+          gh label create "$LABEL" --color FBCA04 \
+            --description "Unitless list drift vs React DOM" --force
+
+          ISSUE=$(gh issue list --label "$LABEL" --state open \
+            --json number --jq '.[0].number // empty')
+
+          if [ "$OUTCOME" = "success" ]; then
+            if [ -n "$ISSUE" ]; then
+              gh issue close "$ISSUE" --comment "Lists are in sync again ($RUN_URL)."
+            fi
+            exit 0
+          fi
+
+          if [ ! -s "$REPORT_FILE" ]; then
+            echo "Comparison failed without a report (network/parse error?), see logs."
+            exit 0
+          fi
+
+          printf '\n_Detected by %s_\n' "$RUN_URL" >> "$REPORT_FILE"
+          if [ -n "$ISSUE" ]; then
+            gh issue edit "$ISSUE" --body-file "$REPORT_FILE"
+          else
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file "$REPORT_FILE"
+          fi
+
+      # Fail the job so the README badge turns red.
+      - name: Fail on drift
+        if: steps.compare.outcome != 'success'
+        run: exit 1
